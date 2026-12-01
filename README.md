@@ -1,4 +1,4 @@
-# Unicorn Land 🦄🌈
+# Molly's Unicorn Land 🦄🌈✨
 
 **Play now:** https://automata-intelligentsia.github.io/unicorn-land/
 
@@ -15,6 +15,7 @@ Tip: on a phone/tablet, use "Add to Home Screen" for a full-screen app icon.
 - Candyland-style color cards plus rainbow bridges, stars, surprise boxes, marshmallow swamp and crystal-ball choices
 - Dress-up: find hats, masks, capes, wings and outfits on landmarks and in surprise boxes, then change them with 👗 Dress Up
 - Mouse friends beside the track wave, jump, clap and toss hearts when ponies pass
+- Sparkles everywhere: twinkling sky glitter, shimmering path tiles, horn glints and rainbow sparkle trails
 - Gentle music-box music (🎵 toggle) and sound effects (🔊 toggle), both remembered; no voice narration
 
 ## Developing
