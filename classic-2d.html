@@ -366,15 +366,10 @@ const SFX = {
   turn(){ tone(660, .12, 'sine', 0, .1); tone(990, .2, 'sine', .1, .1); },
   win(){ [523,659,784,1047,784,1047,1319].forEach((f,i) => tone(f, .35, 'triangle', i*.15, .13)); },
 };
-function say(text) {
-  if (!soundOn || FAST || !window.speechSynthesis) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = .95; u.pitch = 1.35; speechSynthesis.speak(u); } catch (e) {}
-}
 function setSound(on, quiet) {
   soundOn = on; localStorage.setItem('ul-sound', on ? 'on' : 'off');
   $('soundBtn').textContent = on ? '🔊' : '🔇';
   $('soundBtn1').textContent = on ? '🔊 Sound On' : '🔇 Sound Off';
-  if (!on && window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
   if (on && !quiet) SFX.turn();
 }
 
@@ -651,11 +646,10 @@ function setAv(node, chId, size) { const c = CH[chId]; node.className = 'av'; no
 function pill(cid) { const c = COL[cid]; return `<span class="pill" style="background:${c.hex}">${c.icon} ${c.name}</span>`; }
 let toastT;
 function toast(msg, ms = 1400) { const t = $('toast'); t.innerHTML = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms * Math.max(SP, .3)); }
-function modal({emoji: em, title, html = '', btn = '👍 OK!', speak}) {
+function modal({emoji: em, title, html = '', btn = '👍 OK!'}) {
   return new Promise(res => {
     $('modalBox').innerHTML = `<div class="me">${em}</div><h3>${title}</h3>${html ? `<p>${html}</p>` : ''}<button class="bigBtn" id="modalOk">${btn}</button>`;
     $('modalOv').classList.remove('hidden');
-    say(speak || title);
     $('modalOk').onclick = () => { $('modalOv').classList.add('hidden'); res(); };
   });
 }
@@ -673,7 +667,6 @@ async function showCard(card) {
   const f = cardFaceHTML(card), fr = $('cardFront'); fr.className = f.cls; fr.innerHTML = f.html;
   await wait(60);
   SFX.flip(); cd.classList.add('flipped');
-  say(cardSpeech(card));
   await wait(750);
 }
 function chooseCard(a, b, title, em) {
@@ -688,7 +681,6 @@ function chooseCard(a, b, title, em) {
       row.appendChild(d);
     });
     $('choiceOv').classList.remove('hidden');
-    say(title);
   });
 }
 
@@ -776,7 +768,7 @@ async function resolveSpace(pi, allowCrystal) {
   const p = S.players[pi], f = feat[p.pos];
   if (!f) return;
   if (f.t === 'bridge') {
-    toast('🌈 Rainbow Bridge!'); say('Rainbow bridge!');
+    toast('🌈 Rainbow Bridge!');
     await slideBridge(pi, p.pos, f.to);
     burstAt(p.pos, 30);
   } else if (f.t === 'star') {
@@ -785,7 +777,7 @@ async function resolveSpace(pi, allowCrystal) {
     toast(`${f.lm.e} ${f.lm.name}!`);
   } else if (f.t === 'sticky') {
     p.stuck = f.escape; layoutTokens(); updatePlayers(); SFX.sticky();
-    await modal({emoji: '🍡😮', title: 'Marshmallow Swamp!', html: `Sticky! Next turn draw ${pill(f.escape)} to hop out.`, speak: `Marshmallow swamp! Sticky! Next turn draw ${COL[f.escape].name} to hop out.`, btn: '👍 OK'});
+    await modal({emoji: '🍡😮', title: 'Marshmallow Swamp!', html: `Sticky! Next turn draw ${pill(f.escape)} to hop out.`, btn: '👍 OK'});
   } else if (f.t === 'surprise') {
     SFX.sparkle(); burstAt(p.pos, 35);
     // gentle: no setbacks if you are near the start
@@ -819,7 +811,6 @@ async function endTurn() {
   updateTurnUI();
   SFX.turn();
   const np = S.players[S.cur];
-  say(`${np.name}'s turn!`);
 }
 async function win(pi) {
   S.winner = pi + 1; save();
@@ -834,7 +825,6 @@ async function win(pi) {
   $('rank').innerHTML = order.map((q, k) => `<div>${avHTML(q.ch, 34)} ${medals[k]} ${esc(q.name)} <span style="margin-left:auto">⭐ ${q.stars}</span></div>`).join('');
   $('win').classList.remove('hidden');
   confetti(FAST ? 40 : 200);
-  say(`Hooray! ${p.name} wins!`);
   busy = false;
 }
 
@@ -877,7 +867,7 @@ function pickChar(id) {
   const owner = setup.slots.slice(0, setup.count).indexOf(id);
   if (owner >= 0 && owner !== setup.active) { setup.slots[owner] = setup.slots[setup.active]; } // swap
   setup.slots[setup.active] = id;
-  SFX.star(); say(CH[id].name);
+  SFX.star();
   setup.active = (setup.active + 1) % setup.count;
   renderSetup();
 }
@@ -904,7 +894,6 @@ function startGame(fromSave) {
   $('card').classList.remove('flipped');
   drawBoard(); buildTokens(); updateTurnUI(); save();
   ac(); SFX.turn();
-  say(`Let's play Unicorn Land! ${S.players[S.cur].name}'s turn!`);
 }
 function toSetup() {
   $('game').classList.add('hidden'); $('win').classList.add('hidden'); $('setup').classList.remove('hidden');
@@ -926,7 +915,7 @@ $('newBtn').onclick = () => { S = null; localStorage.removeItem('ul-save'); toSe
 $('homeBtn').onclick = () => { if (busy) return; save(); toSetup(); };
 $('soundBtn').onclick = () => setSound(!soundOn);
 $('soundBtn1').onclick = () => setSound(!soundOn);
-$('helpBtn').onclick = $('helpBtn1').onclick = () => { $('help').classList.remove('hidden'); say('How to play'); };
+$('helpBtn').onclick = $('helpBtn1').onclick = () => { $('help').classList.remove('hidden'); };
 $('helpClose').onclick = () => $('help').classList.add('hidden');
 setSound(soundOn, true);
 toSetup();
