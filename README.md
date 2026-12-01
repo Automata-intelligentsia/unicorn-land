@@ -9,6 +9,7 @@ If a device can't do WebGL, it automatically switches to `classic-2d.html` (the 
 Tip: on a phone/tablet, use "Add to Home Screen" for a full-screen app icon.
 
 ## Features
+- v4: before every card, a quick mini-game wins the card (a different one each time): 🃏 Match the Pairs, 🖍️ Color the Unicorn, 🦋 Catch the Butterflies (tap to flap, no obstacles), ❓ Quick Quiz (picture answers: counting, colors, shapes, animals), 🔍 Find the Hidden Stars. Very easy, and after two tries it always lets you through. Pause works during them. Add `?nomini` to the URL to skip them
 - v4: a winding 130-space journey (was 85) through six lands: Rainbow Meadow, Cotton Candy Clouds, Sundae Mountain, Sparkle Forest, Marshmallow Swamp and Unicorn Castle, with curls and loops (no more switchbacks). Rainbow bridges are shortcuts where the road curls back near itself
 - v4: ↩️ "Go back" cards (about 1 in 9 cards): drag your pony BACK to the glowing space. Going back spills Rainbow Milk; a Bubble Shield blocks it
 - v4: Double-color cards: drag your pony to the glowing "2" space and it does a DOUBLE LEAP, first to the "1" space, then on to "2", with sparkles on each landing
