@@ -91,7 +91,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;touch-action
 #controls{grid-area:controls;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px;
   background:rgba(255,255,255,.6);border-radius:24px;border:3px solid #fff}
 #actions{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0;flex:1;max-width:330px}
-#drawBtn{padding:16px 12px}
+#drawBtn{display:none!important}
+#card{cursor:pointer;touch-action:none}
+#card.ready{animation:pulse 1.6s ease-in-out infinite}
 #drawBtn:not(:disabled){animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 #starBtn{font-size:20px;font-weight:900;padding:10px;border-radius:999px;color:#7a4a00;
@@ -234,7 +236,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;touch-action
 <div id="help" class="overlay hidden"><div class="modal">
   <h3>How to Play 🦄</h3>
   <div class="helpGrid">
-    <div class="ic">🃏</div><div>Draw a card. Hop to the next space with that color!</div>
+    <div class="ic">🃏</div><div>Tap or swipe the card to flip it. Hop to the next space with that color!</div>
     <div class="ic"><span class="mini" style="background:var(--pink)"></span><span class="mini" style="background:var(--pink)"></span></div><div>Two colors? Hop to the <b>second</b> one!</div>
     <div class="ic">🍭🎈🍨</div><div>Picture card? Zoom to that picture on the board!</div>
     <div class="ic">🌈</div><div>Stop on a rainbow? Slide up the Rainbow Bridge shortcut!</div>
@@ -695,7 +697,7 @@ function updateTurnUI() {
   setButtons(!busy);
   layoutTokens(); updatePlayers();
 }
-function setButtons(on) { $('drawBtn').disabled = !on; $('starBtn').disabled = !on; }
+function setButtons(on) { $('drawBtn').disabled = !on; $('starBtn').disabled = !on; $('card').classList.toggle('ready', on); }
 function updatePlayers() {
   const bar = $('playersBar'); bar.innerHTML = '';
   S.players.forEach((p, i) => {
@@ -903,6 +905,7 @@ function toSetup() {
 
 /* ================= WIRING ================= */
 $('drawBtn').onclick = () => takeTurn(false);
+{ let sx = 0, sy = 0; const c = $('card'); c.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; }); c.addEventListener('pointerup', () => { if (!$('drawBtn').disabled) takeTurn(false); }); }
 $('starBtn').onclick = () => takeTurn(true);
 $('startBtn').onclick = () => startGame();
 $('resumeBtn').onclick = () => { const s = loadSave(); if (s) startGame(s); };
