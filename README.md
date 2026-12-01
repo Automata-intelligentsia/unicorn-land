@@ -5,7 +5,7 @@
 A 3D Candyland-style board game for 2–4 players (ages ~4–7). Pass-and-play on one phone, tablet or computer.
 
 **To play:** open `index.html` in any modern browser (Chrome, Safari, Edge, Firefox). It is ONE self-contained
-file (Three.js is bundled inside, ~850 KB), works offline, and needs no install or APK.
+file (Three.js is bundled inside, ~910 KB), works offline, and needs no install or APK.
 If a device can't do WebGL, it automatically switches to `classic-2d.html` (the flat 2D version of the board).
 
 Tip: on a phone/tablet, use "Add to Home Screen" for a full-screen app icon.
